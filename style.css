@@ -1,0 +1,2036 @@
+/*==================================================
+  Tarun Textiles
+  Premium Wholesale Clothing Website
+  style.css (Part 1)
+===================================================*/
+
+/*=========================
+    GOOGLE FONT
+=========================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/*=========================
+        VARIABLES
+=========================*/
+
+:root{
+
+    --primary:#1E40AF;
+    --primary-dark:#1E3A8A;
+    --secondary:#2563EB;
+
+    --accent:#0EA5E9;
+
+    --success:#10B981;
+
+    --white:#ffffff;
+
+    --light:#F8FAFC;
+
+    --gray:#64748B;
+
+    --border:#E5E7EB;
+
+    --dark:#0F172A;
+
+    --card:#ffffff;
+
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+
+    --radius:18px;
+
+    --transition:.35s ease;
+
+    --container:1200px;
+
+}
+
+/*=========================
+        RESET
+=========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--light);
+
+    color:var(--dark);
+
+    line-height:1.6;
+
+    overflow-x:hidden;
+
+}
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+}
+
+input,
+textarea{
+
+    font-family:inherit;
+
+}
+
+ul{
+
+    list-style:none;
+
+}
+
+/*=========================
+        CONTAINER
+=========================*/
+
+.container{
+
+    width:min(92%,var(--container));
+
+    margin:auto;
+
+}
+
+/*=========================
+      SECTION SPACING
+=========================*/
+
+section{
+
+    padding:5rem 0;
+
+}
+
+/*=========================
+        TITLE
+=========================*/
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:3rem;
+
+}
+
+.section-title h2{
+
+    font-size:clamp(2rem,4vw,3rem);
+
+    font-weight:700;
+
+    margin-bottom:.75rem;
+
+}
+
+.section-title p{
+
+    color:var(--gray);
+
+    font-size:1rem;
+
+}
+
+/*=========================
+        BUTTONS
+=========================*/
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:0.95rem 2rem;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+.btn-primary:hover{
+
+    background:var(--primary-dark);
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 30px rgba(30,64,175,.25);
+
+}
+
+.btn-outline{
+
+    border:2px solid var(--primary);
+
+    color:var(--primary);
+
+}
+
+.btn-outline:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+/*=========================
+        HEADER
+=========================*/
+
+.header{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+
+    z-index:999;
+
+}
+
+.header .container{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    height:80px;
+
+}
+
+.logo h2{
+
+    color:var(--dark);
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+.logo span{
+
+    color:var(--primary);
+
+}
+
+.navbar ul{
+
+    display:flex;
+
+    gap:2rem;
+
+}
+
+.navbar a{
+
+    font-weight:500;
+
+    position:relative;
+
+    transition:.3s;
+
+}
+
+.navbar a:hover{
+
+    color:var(--primary);
+
+}
+
+.navbar a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-6px;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--primary);
+
+    transition:.3s;
+
+}
+
+.navbar a:hover::after{
+
+    width:100%;
+
+}
+
+.header-actions{
+
+    display:flex;
+
+    gap:1rem;
+
+}
+
+.header-actions button{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+
+    background:var(--light);
+
+    transition:var(--transition);
+
+}
+
+.header-actions button:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+.menu-btn{
+
+    display:none;
+
+}
+
+/*=========================
+          HERO
+=========================*/
+
+.hero{
+
+    padding-top:9rem;
+
+    background:
+
+    linear-gradient(135deg,#eff6ff,#ffffff);
+
+}
+
+.hero-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    align-items:center;
+
+    gap:4rem;
+
+}
+
+.tag{
+
+    display:inline-block;
+
+    background:#DBEAFE;
+
+    color:var(--primary);
+
+    padding:.55rem 1rem;
+
+    border-radius:40px;
+
+    margin-bottom:1.2rem;
+
+    font-weight:600;
+
+}
+
+.hero h1{
+
+    font-size:clamp(2.8rem,5vw,4.8rem);
+
+    line-height:1.15;
+
+    margin-bottom:1.5rem;
+
+}
+
+.hero h1 span{
+
+    color:var(--primary);
+
+}
+
+.hero p{
+
+    font-size:1.1rem;
+
+    color:var(--gray);
+
+    margin-bottom:2rem;
+
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:1rem;
+
+    flex-wrap:wrap;
+
+    margin-bottom:2.5rem;
+
+}
+
+.hero-features{
+
+    display:flex;
+
+    gap:2rem;
+
+    flex-wrap:wrap;
+
+}
+
+.hero-features div{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:.65rem;
+
+    font-weight:600;
+
+}
+
+.hero-features i{
+
+    color:var(--success);
+
+    font-size:1.2rem;
+
+}
+
+.hero-image{
+
+    position:relative;
+
+}
+
+.hero-image img{
+
+    width:100%;
+
+    border-radius:30px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.hero-image::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-20px;
+
+    background:
+
+    radial-gradient(circle,#3B82F620,transparent);
+
+    z-index:-1;
+
+}
+
+/*=========================
+      REUSABLE CARD
+=========================*/
+
+.card{
+
+    background:var(--card);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+
+}
+
+/*=========================
+      ANIMATIONS
+=========================*/
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.hero-image{
+
+    animation:float 5s ease-in-out infinite;
+
+}
+
+/*=========================
+      UTILITIES
+=========================*/
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.mt-1{
+
+    margin-top:1rem;
+
+}
+
+.mt-2{
+
+    margin-top:2rem;
+
+}
+
+.mt-3{
+
+    margin-top:3rem;
+
+}
+
+.mb-1{
+
+    margin-bottom:1rem;
+
+}
+
+.mb-2{
+
+    margin-bottom:2rem;
+
+}
+
+.mb-3{
+
+    margin-bottom:3rem;
+
+}
+
+.rounded{
+
+    border-radius:var(--radius);
+
+}
+
+.shadow{
+
+    box-shadow:var(--shadow);
+
+}
+
+.bg-white{
+
+    background:#fff;
+
+}
+
+/*=========================
+     TABLET RESPONSIVE
+=========================*/
+
+@media(max-width:992px){
+
+.hero-grid{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+
+}
+
+.hero-features{
+
+justify-content:center;
+
+}
+
+.navbar{
+
+display:none;
+
+}
+
+.menu-btn{
+
+display:block;
+
+}
+
+}
+
+/*=========================
+      MOBILE
+=========================*/
+
+@media(max-width:768px){
+
+section{
+
+padding:4rem 0;
+
+}
+
+.header .container{
+
+height:72px;
+
+}
+
+.logo h2{
+
+font-size:1.6rem;
+
+}
+
+.hero{
+
+padding-top:7rem;
+
+}
+
+.hero h1{
+
+font-size:2.4rem;
+
+}
+
+.btn{
+
+width:100%;
+
+}
+
+.hero-buttons{
+
+flex-direction:column;
+
+}
+
+.hero-features{
+
+flex-direction:column;
+
+align-items:center;
+
+gap:1rem;
+
+}
+
+}
+
+/*==================================================
+  Tarun Textiles
+  style.css (Part 2)
+  Search • Categories • Filters • Products
+  Wholesale • Testimonials • CTA
+===================================================*/
+
+/*=========================
+      SEARCH SECTION
+=========================*/
+
+.search-section{
+    padding:2rem 0;
+    background:#fff;
+}
+
+.search-box{
+    max-width:750px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:60px;
+    padding:1rem 1.5rem;
+    box-shadow:var(--shadow);
+}
+
+.search-box i{
+    color:var(--primary);
+    font-size:1.1rem;
+}
+
+.search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:1rem;
+    background:transparent;
+    color:var(--dark);
+}
+
+/*=========================
+      CATEGORIES
+=========================*/
+
+.categories{
+    background:var(--light);
+}
+
+.category-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(240px,1fr));
+
+    gap:2rem;
+
+}
+
+.category-card{
+
+    background:#fff;
+
+    border-radius:var(--radius);
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+
+    cursor:pointer;
+
+}
+
+.category-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.category-card img{
+
+    width:100%;
+
+    height:260px;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+.category-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+.category-card h3{
+
+    padding:1.2rem;
+
+    text-align:center;
+
+    font-size:1.2rem;
+
+}
+
+/*=========================
+        FILTERS
+=========================*/
+
+.filters{
+
+    background:#fff;
+
+    padding:2rem 0;
+
+}
+
+.filters .container{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:1rem;
+
+}
+
+.filter{
+
+    padding:.8rem 1.6rem;
+
+    border-radius:50px;
+
+    border:1px solid var(--border);
+
+    background:#fff;
+
+    transition:var(--transition);
+
+    font-weight:500;
+
+}
+
+.filter:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+.filter.active{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+/*=========================
+        PRODUCTS
+=========================*/
+
+.products{
+
+    background:var(--light);
+
+}
+
+.product-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:2rem;
+
+}
+
+.product-card{
+
+    background:#fff;
+
+    border-radius:var(--radius);
+
+    overflow:hidden;
+
+    position:relative;
+
+    transition:var(--transition);
+
+    box-shadow:var(--shadow);
+
+}
+
+.product-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.product-image{
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.product-image img{
+
+    width:100%;
+
+    height:330px;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+.product-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+/* Badge */
+
+.badge{
+
+    position:absolute;
+
+    top:15px;
+
+    left:15px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    padding:.45rem .9rem;
+
+    border-radius:30px;
+
+    font-size:.8rem;
+
+    font-weight:600;
+
+}
+
+/* Wishlist */
+
+.wishlist{
+
+    position:absolute;
+
+    right:15px;
+
+    top:15px;
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    display:grid;
+
+    place-items:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+    transition:.3s;
+
+}
+
+.wishlist:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+.product-content{
+
+    padding:1.5rem;
+
+}
+
+.product-title{
+
+    font-size:1.15rem;
+
+    font-weight:600;
+
+    margin-bottom:.7rem;
+
+}
+
+.rating{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:.3rem;
+
+    color:#F59E0B;
+
+    margin-bottom:1rem;
+
+    font-size:.9rem;
+
+}
+
+.price{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:1rem;
+
+    margin-bottom:.8rem;
+
+}
+
+.retail{
+
+    text-decoration:line-through;
+
+    color:var(--gray);
+
+}
+
+.wholesale{
+
+    font-size:1.3rem;
+
+    color:var(--primary);
+
+    font-weight:700;
+
+}
+
+.product-info{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:.75rem;
+
+    margin:1rem 0;
+
+}
+
+.info-box{
+
+    background:#F8FAFC;
+
+    border-radius:12px;
+
+    text-align:center;
+
+    padding:.8rem;
+
+}
+
+.info-box span{
+
+    display:block;
+
+    font-size:.85rem;
+
+    color:var(--gray);
+
+}
+
+.info-box strong{
+
+    display:block;
+
+    margin-top:.25rem;
+
+}
+
+.size-list{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:.5rem;
+
+    margin:1rem 0;
+
+}
+
+.size{
+
+    border:1px solid var(--border);
+
+    padding:.45rem .8rem;
+
+    border-radius:10px;
+
+    font-size:.85rem;
+
+}
+
+.product-buttons{
+
+    display:flex;
+
+    gap:1rem;
+
+    margin-top:1.5rem;
+
+}
+
+.product-buttons .btn{
+
+    flex:1;
+
+    padding:.85rem;
+
+    font-size:.95rem;
+
+}
+
+/*=========================
+      WHOLESALE
+=========================*/
+
+.why-us{
+
+    background:#fff;
+
+}
+
+.why-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(240px,1fr));
+
+    gap:2rem;
+
+}
+
+.why-card{
+
+    text-align:center;
+
+    background:var(--light);
+
+    padding:2rem;
+
+    border-radius:var(--radius);
+
+    transition:var(--transition);
+
+}
+
+.why-card:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    transform:translateY(-10px);
+
+}
+
+.why-card i{
+
+    font-size:3rem;
+
+    margin-bottom:1rem;
+
+    color:var(--primary);
+
+}
+
+.why-card:hover i{
+
+    color:#fff;
+
+}
+
+.why-card h3{
+
+    margin-bottom:1rem;
+
+}
+
+/*=========================
+     TESTIMONIALS
+=========================*/
+
+.testimonials{
+
+    background:linear-gradient(135deg,#EFF6FF,#F8FAFC);
+
+}
+
+.testimonial-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:2rem;
+
+}
+
+.testimonial{
+
+    background:#fff;
+
+    padding:2rem;
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+
+    position:relative;
+
+}
+
+.testimonial:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.testimonial::before{
+
+    content:"★★★★★";
+
+    display:block;
+
+    color:#F59E0B;
+
+    margin-bottom:1rem;
+
+    font-size:1.1rem;
+
+}
+
+.testimonial p{
+
+    color:var(--gray);
+
+    margin-bottom:1.5rem;
+
+}
+
+.testimonial h4{
+
+    color:var(--dark);
+
+}
+
+.testimonial span{
+
+    color:var(--primary);
+
+    font-size:.9rem;
+
+}
+
+/*=========================
+        CTA
+=========================*/
+
+.cta{
+
+    background:
+    linear-gradient(135deg,
+    var(--primary),
+    var(--secondary));
+
+    color:#fff;
+
+    text-align:center;
+
+}
+
+.cta h2{
+
+    font-size:clamp(2rem,4vw,3rem);
+
+    margin-bottom:1rem;
+
+}
+
+.cta p{
+
+    max-width:650px;
+
+    margin:0 auto 2rem;
+
+    opacity:.95;
+
+}
+
+.cta .btn{
+
+    background:#fff;
+
+    color:var(--primary);
+
+    font-weight:700;
+
+}
+
+.cta .btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 15px 30px rgba(255,255,255,.25);
+
+}
+
+/*=========================
+     RESPONSIVE
+=========================*/
+
+@media(max-width:992px){
+
+.product-buttons{
+
+flex-direction:column;
+
+}
+
+.product-info{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.search-box{
+
+padding:.85rem 1rem;
+
+}
+
+.filters .container{
+
+justify-content:flex-start;
+
+overflow-x:auto;
+
+padding-bottom:.5rem;
+
+}
+
+.filter{
+
+white-space:nowrap;
+
+}
+
+.category-card img{
+
+height:220px;
+
+}
+
+.product-image img{
+
+height:260px;
+
+}
+
+.testimonial{
+
+padding:1.5rem;
+
+}
+
+}
+
+/*==================================================
+  Tarun Textiles
+  style.css (Part 3)
+  Contact • Footer • Mobile Menu • Utilities
+==================================================*/
+
+/*=========================
+        CONTACT
+=========================*/
+
+.contact{
+    background:var(--light);
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3rem;
+    align-items:start;
+}
+
+.contact-grid h3{
+    font-size:2rem;
+    margin-bottom:1rem;
+    color:var(--primary);
+}
+
+.contact-grid p{
+    margin-bottom:1rem;
+    color:var(--gray);
+}
+
+.contact-grid form{
+    background:#fff;
+    padding:2rem;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+.contact-grid input,
+.contact-grid textarea{
+    width:100%;
+    padding:1rem;
+    margin-bottom:1rem;
+    border:1px solid var(--border);
+    border-radius:12px;
+    outline:none;
+    transition:.3s;
+    font-size:1rem;
+}
+
+.contact-grid textarea{
+    min-height:180px;
+    resize:vertical;
+}
+
+.contact-grid input:focus,
+.contact-grid textarea:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+
+.contact-grid button{
+    width:100%;
+}
+
+/*=========================
+          FOOTER
+=========================*/
+
+footer{
+    background:var(--dark);
+    color:#fff;
+    padding:4rem 0 0;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:3rem;
+}
+
+.footer-grid h3,
+.footer-grid h4{
+    margin-bottom:1rem;
+}
+
+.footer-grid p{
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+.footer-grid a{
+    display:block;
+    color:#cbd5e1;
+    margin-bottom:.75rem;
+    transition:.3s;
+}
+
+.footer-grid a:hover{
+    color:#fff;
+    padding-left:6px;
+}
+
+.footer-grid i{
+    width:42px;
+    height:42px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    margin-right:.6rem;
+    transition:.3s;
+}
+
+.footer-grid i:hover{
+    background:var(--primary);
+    transform:translateY(-4px);
+}
+
+.copyright{
+    margin-top:3rem;
+    border-top:1px solid rgba(255,255,255,.08);
+    text-align:center;
+    padding:1.5rem;
+    color:#cbd5e1;
+    font-size:.95rem;
+}
+
+/*=========================
+     MOBILE NAVIGATION
+=========================*/
+
+@media(max-width:992px){
+
+.navbar{
+
+position:fixed;
+
+top:80px;
+
+left:-100%;
+
+width:280px;
+
+height:calc(100vh - 80px);
+
+background:#fff;
+
+box-shadow:var(--shadow);
+
+transition:.35s;
+
+padding:2rem;
+
+display:block;
+
+overflow-y:auto;
+
+}
+
+.navbar.active{
+
+left:0;
+
+}
+
+.navbar ul{
+
+flex-direction:column;
+
+gap:1.5rem;
+
+}
+
+.navbar a{
+
+font-size:1.05rem;
+
+}
+
+}
+
+/*=========================
+      SCROLLBAR
+=========================*/
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#eef2f7;
+}
+
+::-webkit-scrollbar-thumb{
+    background:var(--primary);
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:var(--primary-dark);
+}
+
+/*=========================
+     BACK TO TOP
+=========================*/
+
+.back-to-top{
+
+position:fixed;
+
+right:25px;
+
+bottom:25px;
+
+width:52px;
+
+height:52px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+background:var(--primary);
+
+color:#fff;
+
+border-radius:50%;
+
+box-shadow:var(--shadow);
+
+cursor:pointer;
+
+opacity:0;
+
+visibility:hidden;
+
+transition:.35s;
+
+z-index:999;
+
+}
+
+.back-to-top.show{
+
+opacity:1;
+
+visibility:visible;
+
+}
+
+.back-to-top:hover{
+
+background:var(--primary-dark);
+
+transform:translateY(-5px);
+
+}
+
+/*=========================
+     IMAGE OVERLAY
+=========================*/
+
+.overlay{
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:linear-gradient(
+180deg,
+transparent,
+rgba(0,0,0,.35)
+);
+
+opacity:0;
+
+transition:.4s;
+
+}
+
+.product-card:hover .overlay{
+
+opacity:1;
+
+}
+
+/*=========================
+       LOADER
+=========================*/
+
+.loader{
+
+width:52px;
+
+height:52px;
+
+border:5px solid #ddd;
+
+border-top:5px solid var(--primary);
+
+border-radius:50%;
+
+animation:spin .8s linear infinite;
+
+margin:auto;
+
+}
+
+@keyframes spin{
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+/*=========================
+     FADE ANIMATION
+=========================*/
+
+.fade-up{
+
+opacity:0;
+
+transform:translateY(40px);
+
+transition:.7s;
+
+}
+
+.fade-up.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+/*=========================
+      HOVER EFFECTS
+=========================*/
+
+.zoom{
+
+overflow:hidden;
+
+}
+
+.zoom img{
+
+transition:.5s;
+
+}
+
+.zoom:hover img{
+
+transform:scale(1.08);
+
+}
+
+/*=========================
+      BADGES
+=========================*/
+
+.sale-badge{
+
+background:#EF4444;
+
+color:#fff;
+
+padding:.45rem .8rem;
+
+border-radius:30px;
+
+font-size:.8rem;
+
+font-weight:600;
+
+}
+
+.new-badge{
+
+background:var(--success);
+
+color:#fff;
+
+padding:.45rem .8rem;
+
+border-radius:30px;
+
+font-size:.8rem;
+
+font-weight:600;
+
+}
+
+/*=========================
+      UTILITIES
+=========================*/
+
+.d-flex{
+
+display:flex;
+
+}
+
+.align-center{
+
+align-items:center;
+
+}
+
+.justify-center{
+
+justify-content:center;
+
+}
+
+.justify-between{
+
+justify-content:space-between;
+
+}
+
+.gap-1{
+
+gap:1rem;
+
+}
+
+.gap-2{
+
+gap:2rem;
+
+}
+
+.w-100{
+
+width:100%;
+
+}
+
+.text-primary{
+
+color:var(--primary);
+
+}
+
+.text-gray{
+
+color:var(--gray);
+
+}
+
+.bg-primary{
+
+background:var(--primary);
+
+}
+
+.bg-light{
+
+background:var(--light);
+
+}
+
+.round{
+
+border-radius:50%;
+
+}
+
+.shadow-lg{
+
+box-shadow:0 20px 40px rgba(0,0,0,.12);
+
+}
+
+/*=========================
+      MOBILE
+=========================*/
+
+@media(max-width:768px){
+
+.contact-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.footer-grid{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+}
+
+.footer-grid i{
+
+margin:.35rem;
+
+}
+
+.copyright{
+
+font-size:.85rem;
+
+}
+
+}
+
+/*=========================
+     SMALL MOBILE
+=========================*/
+
+@media(max-width:480px){
+
+.section-title h2{
+
+font-size:2rem;
+
+}
+
+.hero h1{
+
+font-size:2.1rem;
+
+}
+
+.search-box{
+
+padding:.8rem 1rem;
+
+}
+
+.contact-grid form{
+
+padding:1.25rem;
+
+}
+
+.product-buttons .btn{
+
+font-size:.9rem;
+
+}
+
+}
+
+/*=========================
+      PRINT
+=========================*/
+
+@media print{
+
+.header,
+.filters,
+.search-section,
+.cta,
+footer,
+.menu-btn,
+.search-btn,
+.back-to-top{
+
+display:none !important;
+
+}
+
+body{
+
+background:#fff;
+
+color:#000;
+
+}
+
+section{
+
+padding:1rem 0;
+
+}
+
+.product-card{
+
+break-inside:avoid;
+
+box-shadow:none;
+
+border:1px solid #ddd;
+
+}
+
+}
+
+/*=========================
+       END OF FILE
+=========================*/
